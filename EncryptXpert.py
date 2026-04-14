@@ -586,7 +586,21 @@ class UI(QMainWindow):
 
 	def __init__(self):
 		super(UI,self).__init__()
-		uic.loadUi("EX_GUI.ui",self) # Load Main GUI
+
+		uic.loadUi("EX_GUI.ui", self)
+		# 🔥 Make UI responsive like website
+		from PyQt5.QtWidgets import QSizePolicy
+
+		self.setMinimumSize(1000, 600)
+		self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+
+		# Expand central widget
+		self.centralwidget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+
+		# Force layout to expand
+		layout = self.centralwidget.layout()
+		if layout:
+			layout.setStretch(0, 1)
 		self.setWindowTitle(f'EncryptXpert V{str(EX_Version)}') # Window Title and Version Number It Will Provide By master Dev.
 		self.setWindowIcon(QIcon('images/Small_Logo.png')) # Window icon
 
@@ -842,14 +856,57 @@ class UI(QMainWindow):
 
 
 if __name__ == "__main__":
-	app = QApplication(sys.argv)
+    app = QApplication(sys.argv)
 
-	UIWindow = UI() # Main Window
-	UIWindow.SetDefaultOptions() # Set settings
+    app.setStyleSheet("""
+QWidget {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: Segoe UI;
+}
 
-	if UIWindow.option_Check_Update_on_program_startup.isChecked(): # AutoCheck for updates
-		UIWindow.UpdateChecker()
+QPushButton {
+    background-color: #4f46e5;
+    color: white;
+    border-radius: 12px;
+    padding: 8px;
+    font-weight: bold;
+}
 
-	UIWindow.SetShortcuts('DB') # Set DB ShortCut
+QPushButton:hover {
+    background-color: #6366f1;
+}
 
-	app.exec_()
+QLineEdit {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+QProgressBar {
+    border-radius: 8px;
+    background: #e2e8f0;
+}
+
+QProgressBar::chunk {
+    background-color: #4f46e5;
+    border-radius: 8px;
+}
+""")
+    UIWindow = UI()
+
+    UIWindow.setWindowTitle("EncryptXpert - Secure File System 🔐")
+
+    # 🔥 IMPORTANT FIX
+    UIWindow.resize(1100, 700)
+     # <-- makes it open like website
+
+    UIWindow.SetDefaultOptions()
+
+    if UIWindow.option_Check_Update_on_program_startup.isChecked():
+        UIWindow.UpdateChecker()
+
+    UIWindow.SetShortcuts('DB')
+
+    sys.exit(app.exec_())
