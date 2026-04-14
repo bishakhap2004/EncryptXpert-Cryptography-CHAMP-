@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://github.com/naemazam/EncryptXpert/blob/main/banner.png" alt="EncryptXpert Banner">
-</p>
+
 
 # EncryptXpert
 
